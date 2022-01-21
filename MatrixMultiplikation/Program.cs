@@ -8,12 +8,14 @@ namespace MatrixMultiplikation
         {
             Console.WriteLine("Multiplikation zweier Matrizen");
             Console.WriteLine("----------------------------");
+            Console.WriteLine("----------------------------");
             //Eingabe Matrix 1
             Console.Write("Zeilenanzahl der ersten Matrix: ");
             int m1lines = int.Parse(Console.ReadLine());
             Console.Write("Spaltenanzahl der ersten Matrix: ");
             int m1columns = int.Parse(Console.ReadLine());
             double[,] matrix1 = CreateMatrix(m1lines, m1columns);
+            //mit Werten füllen
             for (int i = 0; i < matrix1.GetLength(0); i++)
             {
                 for (int j = 0; j < matrix1.GetLength(1); j++)
@@ -22,6 +24,7 @@ namespace MatrixMultiplikation
                     matrix1[i, j] = double.Parse(Console.ReadLine());
                 }
             }
+            Console.WriteLine("----------------------------");
             //Eingabe Matrix 2
             Console.Write("Zeilenanzahl der zweiten Matrix: ");
             int m2lines = int.Parse(Console.ReadLine());
@@ -39,6 +42,7 @@ namespace MatrixMultiplikation
                 m2columns = int.Parse(Console.ReadLine());
             }
             double[,] matrix2 = CreateMatrix(m2lines, m2columns);
+            //mit Werten füllen
             for (int i = 0; i < matrix2.GetLength(0); i++)
             {
                 for (int j = 0; j < matrix2.GetLength(1); j++)
@@ -47,7 +51,10 @@ namespace MatrixMultiplikation
                     matrix2[i, j] = double.Parse(Console.ReadLine());
                 }
             }
+            Console.WriteLine("----------------------------");
+            //Ergebnis ausgeben
             double[,] result = MultiplyMatrixes(matrix1, matrix2);
+            Console.WriteLine();
             Console.WriteLine("Erste Matrix: ");
             PrintMatrix(matrix1);
             Console.WriteLine();
@@ -68,18 +75,14 @@ namespace MatrixMultiplikation
         static void PrintMatrix(double[,] m)
         {
             for (int i = 0; i < m.GetLength(0); i++)
-                //Console.WriteLine("{0,3}  {1,3}", m[0, i], m[0, i]);
+            {
                 for (int j = 0; j < m.GetLength(1); j++)
-                    Console.WriteLine("{0,3}", m[i, j]);
+                {
+                    Console.Write(m[i, j] + "\t");
+                }
+                Console.WriteLine();
+            }
         }
-
-        //static bool IsQuadratical(double[,] m)
-        //{
-        //    if (m.GetLength(0) == m.GetLength(1))
-        //        return true;
-        //    else
-        //        return false;
-        //}
 
         static double[,] MultiplyMatrixes(double[,] m, double[,] n)
         {
