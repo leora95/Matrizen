@@ -8,11 +8,45 @@ namespace MatrixMultiplikation
         {
             Console.WriteLine("Multiplikation zweier Matrizen");
             Console.WriteLine("----------------------------");
-            //Eingabe Dimensionen
-            double[,] matrix1 = CreateMatrix(3, 3);
-            double[,] matrix2 = CreateMatrix(3, 3);
-            //Eingabe der Matrizen
-            //Überprüfen auf Gültigkeit (nur dann,  wenn Spaltenanzahl der 1. Matrix gleich Zeilenanzahl der 2. Matrix)
+            //Eingabe Matrix 1
+            Console.Write("Zeilenanzahl der ersten Matrix: ");
+            int m1lines = int.Parse(Console.ReadLine());
+            Console.Write("Spaltenanzahl der ersten Matrix: ");
+            int m1columns = int.Parse(Console.ReadLine());
+            double[,] matrix1 = CreateMatrix(m1lines, m1columns);
+            for (int i = 0; i < matrix1.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrix1.GetLength(1); j++)
+                {
+                    Console.Write("Zeile {0},  Spalte {1} : ", i + 1, j + 1);
+                    matrix1[i, j] = double.Parse(Console.ReadLine());
+                }
+            }
+            //Eingabe Matrix 2
+            Console.Write("Zeilenanzahl der zweiten Matrix: ");
+            int m2lines = int.Parse(Console.ReadLine());
+            Console.Write("Spaltenanzahl der zweiten Matrix: ");
+            int m2columns = int.Parse(Console.ReadLine());
+            //Prüfen auf Gültigkeit der Dimensionen
+            while (m1columns != m2lines || m1lines != m2columns)
+            {
+                Console.WriteLine("Die Spaltenanzahl in Matrix 1 ist ungleich der Zeilenanzahl in Matrix 2");
+                Console.WriteLine("Daher ist die Multiplikation der Matrizen nicht möglich");
+                Console.WriteLine("Bitte Matrix 2 erneut eingeben");
+                Console.Write("Zeilenanzahl der zweiten Matrix: ");
+                m2lines = int.Parse(Console.ReadLine());
+                Console.Write("Spaltenanzahl der zweiten Matrix: ");
+                m2columns = int.Parse(Console.ReadLine());
+            }
+            double[,] matrix2 = CreateMatrix(m2lines, m2columns);
+            for (int i = 0; i < matrix2.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrix2.GetLength(1); j++)
+                {
+                    Console.Write("Zeile {0},  Spalte {1} : ", i + 1, j + 1);
+                    matrix2[i, j] = double.Parse(Console.ReadLine());
+                }
+            }
             double[,] result = MultiplyMatrixes(matrix1, matrix2);
             Console.WriteLine("Erste Matrix: ");
             PrintMatrix(matrix1);
